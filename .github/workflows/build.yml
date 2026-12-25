@@ -15,41 +15,6 @@ jobs:
       - name: Build
         run: |
           for z in *.zip; do unzip -o "$z"; done
-          cat > build.gradle <<'EOF'
-          buildscript {
-              repositories {
-                  google()
-                  mavenCentral()
-              }
-              dependencies {
-                  classpath 'com.android.tools.build:gradle:8.5.2'
-              }
-          }
-          allprojects {
-              repositories {
-                  google()
-                  mavenCentral()
-              }
-          }
-          EOF
-          cat > app/build.gradle <<'EOF'
-          apply plugin: 'com.android.application'
-          android {
-              namespace 'com.example.gamblebalance'
-              compileSdk 34
-              defaultConfig {
-                  applicationId 'com.example.gamblebalance'
-                  minSdk 24
-                  targetSdk 34
-                  versionCode 1
-                  versionName '1.0'
-              }
-              compileOptions {
-                  sourceCompatibility JavaVersion.VERSION_17
-                  targetCompatibility JavaVersion.VERSION_17
-              }
-          }
-          EOF
           gradle assembleDebug
       - uses: actions/upload-artifact@v4
         with:
